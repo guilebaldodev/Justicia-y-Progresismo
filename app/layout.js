@@ -1,5 +1,6 @@
 import "./globals.css";
 import { merriweather } from "./ui/fonts";
+import { Analytics } from '@vercel/analytics/next';
 
 
 export const metadata = {
@@ -15,6 +16,7 @@ export default function RootLayout({ children }) {
         className={`${merriweather.className}`}
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
