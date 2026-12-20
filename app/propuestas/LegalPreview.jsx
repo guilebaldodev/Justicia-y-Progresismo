@@ -1,16 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
-import { areasDePractica, testimonios } from "../consts";
+import { testimonios } from "../consts";
+import { services, phone, telephone, email, whatsapp, whatsappFor } from "./content";
+import WhatsAppFloat, { WhatsAppIcon } from "./WhatsAppFloat";
+import { TrustStrip, Process, Preparation, FAQ, ContactBanner } from "./ExtraSections";
 import ContactForm from "./ContactForm";
 import MobileMenu from "./MobileMenu";
 import s from "./propuestas.module.css";
 
-const phone = "744 293 7245";
-const telephone = "tel:+527442937245";
-const email = "erickgaleana07@gmail.com";
-const whatsapp = "https://wa.me/527442937245?text=" + encodeURIComponent("¡Hola! Me gustaría recibir información sobre tus servicios jurídicos.");
-
-function Brand({ institutional = false }) {
+export function Brand({ institutional = false }) {
   return (
     <a className={s.brand} href="#inicio" aria-label="Justicia y Progresismo, inicio">
       <span className={s.brandMark}><Image src="/icons/justice.png" width={30} height={30} alt="" /></span>
@@ -21,7 +19,7 @@ function Brand({ institutional = false }) {
   );
 }
 
-function Nav({ institutional }) {
+export function Nav({ institutional }) {
   return (
     <header className={s.header} id="inicio">
       {institutional && <div className={s.utility}><div className={s.shell}><span>Acapulco, Guerrero, México</span><a href={telephone}>+52 {phone}</a></div></div>}
@@ -32,6 +30,7 @@ function Nav({ institutional }) {
             <a href="#areas">Servicios</a>
             <a href="#acerca">Acerca de mí</a>
             <a href="#testimonios">Testimonios</a>
+            <a href="#preguntas">Preguntas</a>
             <a className={s.navContact} href="#consulta">Consulta</a>
           </nav>
           <MobileMenu />
@@ -49,7 +48,7 @@ function Hero({ institutional }) {
           <p className={s.kicker}>Servicios jurídicos en Acapulco</p>
           <h1>Justicia y<br />Progresismo<span>.</span></h1>
           <p className={s.heroDescription}>Asesoría y representación jurídica para proteger tus derechos y encontrar soluciones ante los desafíos legales.</p>
-          <div className={s.heroActions}><a className={s.primaryButton} href="#consulta">Solicitar consulta <span aria-hidden="true">→</span></a><a className={s.phoneLink} href={telephone}>Llamar al abogado</a></div>
+          <div className={s.heroActions}><a className={s.primaryButton} href="#consulta">Solicitar consulta <span aria-hidden="true">→</span></a><a className={s.phoneLink} href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18}/> WhatsApp</a></div>
           <p className={s.heroCredential}>Cédula profesional 13582076</p>
         </div>
         <div className={s.cutout}>
@@ -66,7 +65,7 @@ function Hero({ institutional }) {
           <p className={s.kicker}>Abogado en Acapulco, Guerrero</p>
           <h1>Tus derechos.<br />Mi compromiso.</h1>
           <p className={s.heroDescription}>Asesoría legal personalizada para tomar decisiones con claridad y defender tus intereses en cada etapa de tu caso.</p>
-          <div className={s.heroActions}><a className={s.primaryButton} href="#consulta">Hablemos de tu caso <span aria-hidden="true">→</span></a><a className={s.phoneLink} href={telephone}>+52 {phone}</a></div>
+          <div className={s.heroActions}><a className={s.primaryButton} href="#consulta">Hablemos de tu caso <span aria-hidden="true">→</span></a><a className={s.phoneLink} href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18}/> WhatsApp</a></div>
           <p className={s.heroCredential}>Erick Galeana · Cédula profesional 13582076</p>
         </div>
         <figure className={s.editorialPortrait}>
@@ -87,11 +86,14 @@ function ServiceAreas({ institutional }) {
           <p>Orientación y representación en asuntos familiares, civiles, mercantiles, laborales y amparos, con atención personalizada para cada situación.</p>
         </div>
         <div className={s.serviceGrid}>
-          {areasDePractica.map(area => (
+          {services.map(area => (
             <article key={area.title} className={s.serviceItem}>
               {institutional && <Image src={area.img} alt="" width={36} height={36} className={s.serviceIcon} />}
-              <h3>{area.title === "Otros" ? "Otros asuntos jurídicos" : area.title}</h3>
-              <p>{area.description}</p>
+              <span className={s.serviceCategory}>{area.category === "Otros" ? "Consulta jurídica" : "Derecho " + area.category.toLowerCase()}</span>
+              <h3>{area.title}</h3>
+              <p>{area.copy}</p>
+              <p className={s.caseExample}><span>Ejemplo de consulta:</span> “{area.situation}”</p>
+              <a className={s.serviceLink} href={whatsappFor(area.title.toLowerCase())} target="_blank" rel="noopener noreferrer">Consultar este asunto <span aria-hidden="true">→</span></a>
             </article>
           ))}
         </div>
@@ -101,7 +103,7 @@ function ServiceAreas({ institutional }) {
   );
 }
 
-function About({ institutional }) {
+export function About({ institutional }) {
   return (
     <section className={s.about} id="acerca">
       <div className={s.shell}>
@@ -110,6 +112,7 @@ function About({ institutional }) {
           <p className={s.kicker}>Acerca de mí</p>
           <h2>Un abogado comprometido con tus necesidades.</h2>
           <p>Soy Erick Galeana. Mi práctica se centra en brindar asesoría y representación jurídica, siempre enfocándome en los intereses y derechos de mis clientes. Cada caso es único y merece atención dedicada para encontrar la estrategia legal adecuada.</p>
+          <div className={s.aboutValues}><div><strong>Escuchar</strong><span>Comprender tus necesidades.</span></div><div><strong>Orientar</strong><span>Explicar las alternativas.</span></div><div><strong>Acompañar</strong><span>Definir los pasos de atención.</span></div></div>
           <a className={s.textLink} href="#consulta">Ponte en contacto conmigo <span aria-hidden="true">→</span></a>
         </div>
         {!institutional && <aside className={s.credentials}><span className={s.signature}>Erick Galeana</span><span>Abogado · Acapulco, Guerrero</span><div className={s.credentialRule} /><strong>13582076</strong><span>Cédula profesional</span></aside>}
@@ -118,7 +121,7 @@ function About({ institutional }) {
   );
 }
 
-function Testimonials() {
+export function Testimonials() {
   return (
     <section className={s.testimonials} id="testimonios">
       <div className={s.shell}>
@@ -137,7 +140,7 @@ function Testimonials() {
   );
 }
 
-function Contact() {
+export function Contact() {
   return (
     <section id="consulta" className={s.contact}>
       <div className={s.shell}>
@@ -149,7 +152,7 @@ function Contact() {
             <div><dt>Correo electrónico</dt><dd><a href={"mailto:" + email}>{email}</a></dd></div>
             <div><dt>Ubicación</dt><dd>Acapulco, Guerrero, México</dd></div>
           </dl>
-          <a className={s.whatsappLink} href={whatsapp} target="_blank" rel="noopener noreferrer">Escríbeme por WhatsApp <span aria-hidden="true">→</span></a>
+          <a className={s.whatsappLink} href={whatsapp} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={18}/> Escríbeme por WhatsApp <span aria-hidden="true">→</span></a>
         </div>
         <div className={s.formPanel}><h3>Solicitar una consulta</h3><ContactForm /></div>
       </div>
@@ -157,14 +160,37 @@ function Contact() {
   );
 }
 
+export function PreviewFooter({ institutional = false }) {
+  return <>
+    <footer className={s.footer}>
+      <div className={s.shell}>
+        <div><Brand institutional={institutional}/><p className={s.footerDescription}>Asesoría y representación jurídica en Acapulco, Guerrero.</p></div>
+        <div className={s.footerColumns}><div><strong>Explorar</strong><a href="#areas">Servicios</a><a href="#acerca">Sobre el abogado</a><a href="#preguntas">Preguntas frecuentes</a></div><div><strong>Contacto</strong><a href={telephone}>+52 {phone}</a><a href={"mailto:" + email}>{email}</a><a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></div></div>
+      </div>
+      <div className={s.footerBottom}><div className={s.shell}><span>Cédula profesional 13582076</span><a href="#inicio">Volver arriba ↑</a></div></div>
+    </footer>
+    <div className={s.reviewLinks}><Link href="/propuestas">Comparar diseños</Link><Link href="/">Ver diseño original</Link></div>
+    <WhatsAppFloat/>
+  </>;
+}
+
 export default function LegalPreview({ variant }) {
   const institutional = variant === "institucional";
   return (
     <div className={s.preview + " " + (institutional ? s.institutional : s.editorial)} lang="es">
       <Nav institutional={institutional} />
-      <main><Hero institutional={institutional} /><ServiceAreas institutional={institutional} /><About institutional={institutional} /><Testimonials /><Contact /></main>
-      <footer className={s.footer}><div className={s.shell}><Brand institutional={institutional} /><span>Acapulco, Guerrero · México</span><a href="#inicio">Volver arriba ↑</a></div></footer>
-      <div className={s.reviewLinks}><Link href="/propuestas">Comparar diseños</Link><Link href="/">Ver diseño original</Link></div>
+      <main>
+        <Hero institutional={institutional} />
+        <TrustStrip />
+        <ServiceAreas institutional={institutional} />
+        {institutional ? <><About institutional/><Process variant={variant}/></> : <><Process variant={variant}/><About institutional={false}/></>}
+        <Preparation variant={variant}/>
+        <Testimonials/>
+        <FAQ/>
+        <ContactBanner/>
+        <Contact/>
+      </main>
+      <PreviewFooter institutional={institutional}/>
     </div>
   );
 }
